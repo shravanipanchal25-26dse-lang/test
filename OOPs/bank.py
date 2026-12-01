@@ -215,18 +215,18 @@ obj2. truck_info('Ford')
 
 #class student nad student managaement system
 class Student:
-    def init_(self, name,roll_no, marks):
+    def __init__(self, name,roll_no, marks):
         self.name = name
         self.roll_no = roll_no
         self.marks = marks
 
-        def display(self):
-            print("Name:", self.name)
-            print("oll Number:", self.roll_no)
-            print("Marks:", self.marks)
+    def display(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Marks:", self.marks)
 
 class StudentManagementSystem:
-    def init_(self):
+    def __init__(self):
         self.studentsList = []
 
     def add_stud(self,name,roll_no, marks):
