@@ -189,7 +189,7 @@ class Employee(Person, Company):
 emp = Employee("izumi",21,"Riot","Mumbai Server","0VP","skill issue")
 
 emp.info()
-'''
+
 
 # class vehicle - hierarchichal inheritance
 class Vehicle: #parent1
@@ -211,4 +211,38 @@ obj1.car_info('BMW')
 obj2 = Truck()
 obj2. info()
 obj2. truck_info('Ford')
+'''
 
+#class student nad student managaement system
+class Student:
+    def init_(self, name,roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+        def display(self):
+            print("Name:", self.name)
+            print("oll Number:", self.roll_no)
+            print("Marks:", self.marks)
+
+class StudentManagementSystem:
+    def init_(self):
+        self.studentsList = []
+
+    def add_stud(self,name,roll_no, marks):
+        student = Student(name,roll_no, marks)
+        self.studentsList.append(student)
+        return True
+
+    def display_stud(self):
+
+        for student in self.studentsList:
+            student.display()
+
+def main():
+        system = StudentManagementSystem()
+        system.add_stud(1,"riya",34)
+        system.display_stud()
+
+if __name__ == "__main__":
+    main()
