@@ -211,7 +211,6 @@ obj1.car_info('BMW')
 obj2 = Truck()
 obj2. info()
 obj2. truck_info('Ford')
-'''
 
 #class student nad student managaement system
 class Student:
@@ -239,10 +238,122 @@ class StudentManagementSystem:
         for student in self.studentsList:
             student.display()
 
+    def find_student(self,roll_no):
+        for student in self.student_list:
+            if student.roll_no == roll_no:
+                return student
+        return None
+
 def main():
-        system = StudentManagementSystem()
-        system.add_stud(1,"riya",34)
-        system.display_stud()
+        
+    sms = StudentManagementSystem()
+
+    while True:
+        print("\n--- Student Management System ---")
+        print("1. Add Student")
+        print("2. Display All Students")
+        print("3. Find Student by Roll Number")
+        print("4. Exit")
+
+        choice = input("Enter your choice (1-4): ")
+
+ 
+        if choice == "1":
+            name = input("Enter student name: ")
+            roll_no = input("Enter roll number: ")
+            marks = float(input("Enter marks: "))
+            sms.add_stud(name, roll_no, marks)
+            print("Student added successfully!")
+
+        elif choice == "2":
+            print("\n--- Student Records ---")
+            sms.display_stud()
+
+        elif choice == "3":
+            roll_no = input("Enter roll number to search: ")
+            sms.find_student(roll_no)
+
+        elif choice == "4":
+            print("Exiting program. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, 3, or 4.")
+
 
 if __name__ == "__main__":
     main()
+
+#
+    
+def find_emp(self,id):
+        for emp in self.empList:
+            if emp.id == id:
+                return emp
+        return None
+
+elif choice == "3":
+            emp_id = input("Enter employee id to search: ")
+            sms.find_emp(emp_id)
+'''
+    
+#class Employee and employee system
+class Employee:
+    def __init__(self, id, name,salary):
+        self.id = id
+        self.name = name
+        self.salary = salary
+
+    def display(self):
+        print("Employee id :", self.id)
+        print("Employee Name:", self.name)
+        print("Employee salary:", self.salary)
+
+class EmployeeManagementSystem:
+    def __init__(self):
+        self.empList = []
+
+    def add_emp(self,id, name,salary):
+        emp = Employee(id, name,salary)
+        self.empList.append(emp)
+        return True
+
+    def display_emp(self):
+
+        for emp in self.empList:
+            emp.display()
+
+def main():
+        
+    sms = EmployeeManagementSystem()
+
+    while True:
+        print("\n--- Employee Management System ---")
+        print("1. Add Employee")
+        print("2. Display All Employee")
+        print("3. Exit")
+
+        choice = input("Enter your choice (1-4): ")
+
+        if choice == "1":
+            id = input("Enter employee id: ")
+            name = input("Enter employee name: ")
+            salary = float(input("Enter employee salary: "))
+            sms.add_emp(id, name,salary)
+            print("Employee added successfully!")
+
+        elif choice == "2":
+            print("\n--- Employee Records ---")
+            sms.display_emp()
+
+        elif choice == "3":
+            print("Exiting program. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, 3.")
+
+
+if __name__ == "__main__":
+    main()
+
